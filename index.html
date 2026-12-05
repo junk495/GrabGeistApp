@@ -136,6 +136,20 @@
       </label>
       <button id="rawSend">RAW senden</button>
     </section>
+
+    <section class="card">
+      <h2>Akustik-Trigger (Mikrofon)</h2>
+      <label>Schwelle <span id="trigVal" class="val">400</span> mV
+        <input type="range" id="trig" min="0" max="3100" step="10" value="400">
+      </label>
+      <div class="btn-grid">
+        <button id="trigQuery">Abfragen</button>
+        <button id="levelOnce">LEVEL</button>
+        <button id="levelStream">Stream: aus</button>
+      </div>
+      <p id="acousticInfo" class="mono">–</p>
+      <p class="muted">Schwelle ziehen speichert auf der ESP. Stream einschalten, Knall auslösen, Peak ablesen, Schwelle knapp darunter setzen.</p>
+    </section>
   </section>
 
   <!-- Tab 4: BLE -->

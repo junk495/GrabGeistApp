@@ -25,6 +25,9 @@
   const showPos = $('showPos');
   const rawPosEl = $('rawPos');
   const posLabel = $('posLabel');
+  const trigSlider = $('trig');
+  const trigVal = $('trigVal');
+  const acousticInfo = $('acousticInfo');
   const controlStatus = $('controlStatus');
   const progMap = $('progMap');
   const progCtx = progMap.getContext('2d');
@@ -51,6 +54,7 @@
   let seqLibrary = [];     // Namen der auf der ESP gespeicherten Ablaeufe
   let livePos = null;      // aktuelle Zielposition (fuer Karten-Marker)
   let activeStepIndex = -1; // aktiver Schritt beim Abspielen (-1 = keiner)
+  let levelStreamOn = false; // Akustik-Trigger: laeuft der Pegel-Stream?
 
   // Erwartete Zielpositionen der Preset-Buttons (mm), damit der Karten-Marker
   // sofort umspringt, bevor die Firmware ihre echte POS-Meldung schickt.
@@ -183,6 +187,19 @@
       const v = Math.round(+line.split(' ')[1]);
       speedSlider.value = v;
       speedVal.textContent = v;
+    } else if (line.startsWith('LEVEL ')) {
+      const p = line.split(' ');
+      acousticInfo.textContent = 'Pegel ' + p[1] + ' mV · Peak ' + p[2] + ' mV · Schwelle ' + p[3] + ' mV';
+    } else if (line.startsWith('FIRED ')) {
+      const p = line.split(' ');
+      acousticInfo.textContent = 'AUSGELÖST — Peak ' + p[1] + ' mV';
+    } else if (line.startsWith('TRIG ')) {
+      const v = Math.round(+line.split(' ')[1]);
+      trigSlider.value = v;
+      trigVal.textContent = v;
+    } else if (line.startsWith('LEVELSTREAM ')) {
+      levelStreamOn = line.endsWith('on');
+      $('levelStream').textContent = 'Stream: ' + (levelStreamOn ? 'an' : 'aus');
     } else if (line.startsWith('SEQ_STATE ')) {
       for (const kv of line.split(' ').slice(1)) {
         const [k, v] = kv.split('=');
@@ -279,6 +296,7 @@
     send('MAP');
     send('RESETLOG');
     send('SEQ_GET');
+    send('TRIG');
     requestSeqList();
   }
 
@@ -596,6 +614,16 @@
 
   speedSlider.oninput = () => { speedVal.textContent = speedSlider.value; };
   speedSlider.onchange = () => send(`SPEED ${speedSlider.value}`);
+
+  trigSlider.oninput = () => { trigVal.textContent = trigSlider.value; };
+  trigSlider.onchange = () => send(`TRIG ${trigSlider.value}`);
+  $('trigQuery').onclick = () => send('TRIG');
+  $('levelOnce').onclick = () => send('LEVEL');
+  $('levelStream').onclick = () => {
+    levelStreamOn = !levelStreamOn;
+    send(levelStreamOn ? 'LEVELSTREAM on' : 'LEVELSTREAM off');
+    $('levelStream').textContent = 'Stream: ' + (levelStreamOn ? 'an' : 'aus');
+  };
 
   function sendRaw() { send(`RAW ${rawLSlider.value} ${rawRSlider.value}`); }
   rawLSlider.oninput = () => { rawLval.textContent = rawLSlider.value; lastRawInteract = Date.now(); };

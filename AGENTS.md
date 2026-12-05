@@ -16,7 +16,9 @@ PWA zur Steuerung von **GrabGeist** per **Web Bluetooth** (Nordic UART Service).
 - TX (ESP→Handy, notify): `6e400003-b5a3-f393-e0a9-e50e24dcca9e`
 - Textprotokoll: `MOVE`, `PEEK`, `RAW`, `STOP`, `STATUS`, `MAP`, `RAMP`, `SPEED`,
   `RESETLOG`, `AUTO`, `RANDOM`, `REC`, `PLAY` sowie `SEQ_SET`/`SEQ_RUN`/`SEQ_STOP`/
-  `SEQ_GET`/`SEQ_SAVE`/`SEQ_LIST`/`SEQ_LOAD`/`SEQ_DELETE`.
+  `SEQ_GET`/`SEQ_SAVE`/`SEQ_LIST`/`SEQ_LOAD`/`SEQ_DELETE`; Akustik-Trigger:
+  `TRIG` (Schwelle, mV), `LEVEL` (einmalige Messung), `LEVELSTREAM on|off`;
+  Antworten `LEVEL …`, `FIRED …`.
 
 ## Struktur
 - `index.html` / `manifest.json` / `sw.js`
