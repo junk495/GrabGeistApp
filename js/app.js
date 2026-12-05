@@ -205,6 +205,7 @@
         const [k, v] = kv.split('=');
         if (k === 'loop') $('seqLoop').checked = (v === '1');
         else if (k === 'autostart') $('seqAutostart').checked = (v === '1');
+        else if (k === 'acousticTrigger') $('seqAcoustic').checked = (v === '1');
       }
     } else if (line.startsWith('SEQ_LISTJSON ')) {
       try {
@@ -375,7 +376,7 @@
   $('random').onclick = () => send('RANDOM');
   $('runProgram').onclick = async () => {
     if (!seq.length) { controlStatus.textContent = 'Kein Ablauf definiert (Programm-Tab).'; return; }
-    const payload = { version: 1, name: '', loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, steps: seq };
+    const payload = { version: 1, name: '', loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, acousticTrigger: $('seqAcoustic').checked, steps: seq };
     try {
       await send('SEQ_SET ' + JSON.stringify(payload));
       await send('SEQ_RUN');
@@ -386,7 +387,7 @@
   };
   $('runProgRandom').onclick = async () => {
     if (!seq.length) { controlStatus.textContent = 'Kein Ablauf definiert (Programm-Tab).'; return; }
-    const payload = { version: 1, name: '', loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, steps: seq };
+    const payload = { version: 1, name: '', loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, acousticTrigger: $('seqAcoustic').checked, steps: seq };
     try {
       await send('SEQ_SET ' + JSON.stringify(payload));
       await send('PROGRANDOM');
@@ -494,7 +495,7 @@
 
   $('seqRun').onclick = async () => {
     if (!seq.length) { progPending.textContent = 'Kein Ablauf definiert.'; return; }
-    const payload = { version: 1, name: '', loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, steps: seq };
+    const payload = { version: 1, name: '', loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, acousticTrigger: $('seqAcoustic').checked, steps: seq };
     try {
       await send('SEQ_SET ' + JSON.stringify(payload));
       await send('SEQ_RUN');
@@ -552,6 +553,7 @@
       }));
       $('seqLoop').checked = !!data.loop;
       $('seqAutostart').checked = !!data.autostart;
+      $('seqAcoustic').checked = !!data.acousticTrigger;
       seqName.value = data.name || '';
       renderSteps();
       progPending.textContent = 'Ablauf geladen (' + seq.length + ' Schritte).';
@@ -565,7 +567,7 @@
     const name = seqName.value.trim();
     if (!name) { progPending.textContent = 'Name eingeben.'; return; }
     if (!seq.length) { progPending.textContent = 'Kein Ablauf definiert.'; return; }
-    const payload = { version: 1, name, loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, steps: seq };
+    const payload = { version: 1, name, loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, acousticTrigger: $('seqAcoustic').checked, steps: seq };
     send('SEQ_SET ' + JSON.stringify(payload))
       .then(() => send('SEQ_SAVE ' + name));
   };
@@ -587,7 +589,7 @@
   seqExport.onclick = () => {
     if (!seq.length) { progPending.textContent = 'Kein Ablauf definiert.'; return; }
     const name = seqName.value.trim() || 'grabgeist-ablauf';
-    const payload = { version: 1, name, loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, steps: seq };
+    const payload = { version: 1, name, loop: $('seqLoop').checked, autostart: $('seqAutostart').checked, acousticTrigger: $('seqAcoustic').checked, steps: seq };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
