@@ -192,7 +192,7 @@
       acousticInfo.textContent = 'Pegel ' + p[1] + ' mV · Peak ' + p[2] + ' mV · Schwelle ' + p[3] + ' mV';
     } else if (line.startsWith('FIRED ')) {
       const p = line.split(' ');
-      acousticInfo.textContent = 'AUSGELÖST — Peak ' + p[1] + ' mV';
+      acousticInfo.textContent = 'AUSGELÖST — Pegel ' + p[1] + ' mV';
     } else if (line.startsWith('TRIG ')) {
       const v = Math.round(+line.split(' ')[1]);
       trigSlider.value = v;
@@ -626,6 +626,7 @@
     send(levelStreamOn ? 'LEVELSTREAM on' : 'LEVELSTREAM off');
     $('levelStream').textContent = 'Stream: ' + (levelStreamOn ? 'an' : 'aus');
   };
+  $('buzzTest').onclick = () => send('BUZZ');
 
   function sendRaw() { send(`RAW ${rawLSlider.value} ${rawRSlider.value}`); }
   rawLSlider.oninput = () => { rawLval.textContent = rawLSlider.value; lastRawInteract = Date.now(); };
