@@ -626,8 +626,6 @@
     send(levelStreamOn ? 'LEVELSTREAM on' : 'LEVELSTREAM off');
     $('levelStream').textContent = 'Stream: ' + (levelStreamOn ? 'an' : 'aus');
   };
-  $('buzzFreq').oninput = () => { $('buzzFreqVal').textContent = $('buzzFreq').value; };
-  $('buzzTest').onclick = () => send(`BUZZ ${$('buzzFreq').value}`);
 
   function sendRaw() { send(`RAW ${rawLSlider.value} ${rawRSlider.value}`); }
   rawLSlider.oninput = () => { rawLval.textContent = rawLSlider.value; lastRawInteract = Date.now(); };
