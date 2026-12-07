@@ -18,7 +18,8 @@ PWA zur Steuerung von **GrabGeist** per **Web Bluetooth** (Nordic UART Service).
   `RESETLOG`, `AUTO`, `RANDOM`, `REC`, `PLAY` sowie `SEQ_SET`/`SEQ_RUN`/`SEQ_STOP`/
   `SEQ_GET`/`SEQ_SAVE`/`SEQ_LIST`/`SEQ_LOAD`/`SEQ_DELETE`; Akustik-Trigger:
   `TRIG` (Schwelle, mV), `LEVEL` (einmalige Messung), `LEVELSTREAM on|off`;
-  Antworten `LEVEL …`, `FIRED …`.
+  Antworten `LEVEL …`, `FIRED …`. Ferner `BATTERY` (Akku: Antwort
+  `BATTERY <mV> <prozent> <cutoff>`) und `BUZZ` (Test-Piep, optional `BUZZ <freq>`).
 - `SEQ_SET`-JSON: Flags `loop`, `autostart`, `acousticTrigger` + `steps`. Semantik:
   `autostart` = sofort beim Boot starten (Dauerbetrieb/Resume nach Reset, ohne BLE-Prüfung);
   `acousticTrigger` = per Schussknall starten (wartet auf Knall). Für „auf Knall warten“:

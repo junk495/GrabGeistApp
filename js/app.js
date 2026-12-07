@@ -200,6 +200,12 @@
     } else if (line.startsWith('LEVELSTREAM ')) {
       levelStreamOn = line.endsWith('on');
       $('levelStream').textContent = 'Stream: ' + (levelStreamOn ? 'an' : 'aus');
+    } else if (line === 'BATTERY LOW') {
+      $('battInfo').textContent = 'Akku leer!';
+    } else if (line.startsWith('BATTERY ')) {
+      const p = line.split(' ');
+      const v = (+p[1] / 1000).toFixed(2);
+      $('battInfo').textContent = v + ' V · ' + p[2] + '%' + (p[3] === '1' ? ' ⚠️' : '');
     } else if (line.startsWith('SEQ_STATE ')) {
       for (const kv of line.split(' ').slice(1)) {
         const [k, v] = kv.split('=');
@@ -298,6 +304,7 @@
     send('RESETLOG');
     send('SEQ_GET');
     send('TRIG');
+    send('BATTERY');
     requestSeqList();
   }
 
